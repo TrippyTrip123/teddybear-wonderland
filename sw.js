@@ -1,0 +1,4 @@
+const V = 'teddies-4d8ddadfe5', F = ['./', 'app.css', 'app.js', 'art.js', 'game.js', 'games.js', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'index.html', 'lands.js', 'manifest.json', 'nunito-700.woff2', 'nunito-900.woff2', 'pets.js', 'places.js', 'sniglet-800.woff2', 'sound.js', 'world.js'];
+addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(F.map(f => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())));
+addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('teddies-') && n !== V).map(n => caches.delete(n)))).then(() => clients.claim())));
+addEventListener('fetch', e => { if (e.request.method === 'GET' && new URL(e.request.url).origin === location.origin) e.respondWith(caches.open(V).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request))); });

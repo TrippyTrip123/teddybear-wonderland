@@ -1,0 +1,10 @@
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(nunito-700.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(nunito-900.woff2) format("woff2")}
+@font-face{font-family:Sniglet;font-weight:800;font-display:swap;src:url(sniglet-800.woff2) format("woff2")}
+/* keep clear of the iPhone's clock and Home bar */
+html{background:#d61f69;overscroll-behavior:none}
+html body{position:fixed;inset:0;height:auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:#d61f69;overscroll-behavior:none}
+body #tray{padding-bottom:calc(12px + env(safe-area-inset-bottom)*.7)}
+body #sheet{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+body #title{padding-bottom:calc(26px + env(safe-area-inset-bottom)*.7)}
+#bring{margin-top:12px;color:#fff;font-weight:900;text-shadow:0 1px 3px #7a0f42,0 0 8px #9b1049;text-decoration:underline;text-underline-offset:3px;pointer-events:auto;padding:0 16px}
